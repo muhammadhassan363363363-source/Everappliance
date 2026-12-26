@@ -1,0 +1,4 @@
+EVERAPPLIANCE — LOGO & FAVICON SETUP
+====================================
+Your custom Everappliance transparent logo is active at assets/logo.png with 25-color spectrum animation,
+and matching favicons are active at favicon.png, favicon.ico, and apple-touch-icon.png.
