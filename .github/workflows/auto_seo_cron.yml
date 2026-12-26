@@ -1,0 +1,68 @@
+name: Weekly Autonomous AI Illinois SEO Agent
+
+on:
+  schedule:
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+    inputs:
+      openrouter_model:
+        description: 'Optional OpenRouter model override (default: openrouter/free)'
+        required: false
+        default: ''
+
+concurrency:
+  group: auto-seo-weekly
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  weekly-everappliance-seo-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Verify AI API Key Secret (OpenRouter or Gemini)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Missing API key secret. Add OPENROUTER_API_KEY (free key from openrouter.ai) or GEMINI_API_KEY in Repo Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: seo_automation/requirements.txt
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r seo_automation/requirements.txt
+
+      - name: Generate Weekly Illinois Appliance Guide with AI
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_MODEL: ${{ inputs.openrouter_model || vars.OPENROUTER_MODEL }}
+        run: python seo_automation/auto_seo_updater.py
+
+      - name: Open Review Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore(seo): weekly AI Illinois appliance weather guide"
+          title: "Weekly Illinois Weather Appliance Guide (Autonomous AI SEO Agent)"
+          body: |
+            Automated Monday update generated from live Open-Meteo Illinois weather + AI (`OPENROUTER_API_KEY` or `GEMINI_API_KEY`).
+            - Strict compliance: zero emails, zero forms, zero currency symbols.
+            - Updated `index.html` weekly advisory block, `article:modified_time`, and `sitemap.xml` homepage `<lastmod>` date.
+          branch: auto-seo/weekly-illinois-guide
+          delete-branch: true
