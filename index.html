@@ -28,7 +28,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HomeAndConstructionBusiness", "@id": "https://www.everappliance.com/#organization", "name": "Everappliance", "url": "https://www.everappliance.com", "telephone": "+1-877-915-0217", "openingHours": "Mo-Su 00:00-23:59", "areaServed": [{"@type": "City", "name": "Naperville", "containedInPlace": {"@type": "State", "name": "Illinois"}}, {"@type": "City", "name": "Schaumburg", "containedInPlace": {"@type": "State", "name": "Illinois"}}, {"@type": "City", "name": "Aurora", "containedInPlace": {"@type": "State", "name": "Illinois"}}], "address": {"@type": "PostalAddress", "addressLocality": "Naperville", "addressRegion": "IL", "postalCode": "60540", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 41.7508, "longitude": -88.1535}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".tw-sec-title", ".tw-warranty-exact-copy"]}, "logo": "https://www.everappliance.com/assets/logo.png", "image": "https://www.everappliance.com/assets/images/hero_tech.jpg"}, {"@type": "Service", "@id": "https://www.everappliance.com/#service", "name": "Certified Residential Appliance Repair in Naperville, Schaumburg & Aurora, IL", "serviceType": "Residential Appliance Repair", "provider": {"@id": "https://www.everappliance.com/#organization"}, "areaServed": ["Naperville, IL", "Schaumburg, IL", "Aurora, IL"], "description": "Fast, honest in-home appliance repair powered by live AI symptom & photo triage, real-time Illinois weather stress monitoring, genuine OEM components, and our 90-Day Warranty.", "termsOfService": "Backed by our 90-Day Warranty on parts and labor."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.everappliance.com/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Illinois communities does Everappliance serve?", "acceptedAnswer": {"@type": "Answer", "text": "We dispatch mobile appliance repair technicians daily across Naperville, IL (60540, 60563, 60564, 60565), Schaumburg, IL (60173, 60193, 60194, 60195), and Aurora, IL (60502, 60503, 60504, 60505, 60506)."}}, {"@type": "Question", "name": "How does your AI Photo, Voice & Weather Diagnoser work?", "acceptedAnswer": {"@type": "Answer", "text": "You can speak your appliance symptom via live browser SpeechRecognition, drop an error-code or leak photo for CSS laser-scan triage, and check live Open-Meteo Illinois weather stress and local truck ETA—all instant inside your browser."}}, {"@type": "Question", "name": "Are all appliance repair services backed by a written warranty?", "acceptedAnswer": {"@type": "Answer", "text": "Yes! Every repair comes backed by our 90-day warranty on parts and labor, giving you complete peace of mind and confidence in our work."}}, {"@type": "Question", "name": "How do I request an in-home diagnostic visit?", "acceptedAnswer": {"@type": "Answer", "text": "Tap any Call Now button or dial +1 (877) 915-0217 to speak directly with our Illinois dispatch team—no lengthy forms or waiting on emails."}}, {"@type": "Question", "name": "Do you service luxury built-in brands as well as standard household brands?", "acceptedAnswer": {"@type": "Answer", "text": "Yes—we service Sub-Zero, Wolf, Viking, Miele, Bosch, Thermador, KitchenAid, Whirlpool, LG, Samsung, GE Profile, Maytag, and Frigidaire."}}]}]}</script>
-<link href="assets/css/styles.css" rel="stylesheet"/>
+<link href="assets/css/styles.css?v=4" rel="stylesheet"/>
 <meta name="theme-color" content="#003B5C"/>
 <link rel="icon" href="favicon.ico?v=3" sizes="any"/>
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=3"/>
@@ -135,7 +135,7 @@
 <p class="tw-sec-sub">Speak your appliance issue, drop an error-code or leak photo for instant laser-scan triage, and check live Open-Meteo weather stress &amp; truck ETA for Naperville, Schaumburg, and Aurora.</p>
 </div>
 <div class="twai-grid-2">
-<div class="twai-panel sec-hover-card">
+<div class="twai-panel sec-hover-card" id="ai-diagnoser">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
 <h3 style="margin:0;font-size:1.22rem;color:var(--tw-dark-blue);">🔍 AI Photo, Symptom &amp; Voice Diagnoser</h3>
 <span class="tw-sec-pill" style="margin:0;">Laser-Scan Triage</span>
@@ -174,7 +174,7 @@
 <div style="font-size:0.84rem;font-weight:800;color:#0284c7;">Direct Dispatch Line: +1 (877) 915-0217</div>
 </div>
 </div>
-<div class="twai-panel twai-panel-dark sec-hover-card">
+<div class="twai-panel twai-panel-dark sec-hover-card" id="live-eta">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
 <h3 style="margin:0;font-size:1.2rem;color:#ffffff;">📡 Live Illinois Weather Appliance-Stress Radar</h3>
 <span class="tw-sec-pill" id="twai-home-w-status" style="margin:0;">Syncing Open-Meteo...</span>
@@ -504,13 +504,17 @@
 <p class="tw-sec-sub" style="margin-bottom:18px;">Automatically refreshed via Open-Meteo Illinois forecasts + Gemini AI to help Naperville, Schaumburg, and Aurora homeowners prevent seasonal appliance failures.</p>
 <!-- AUTO_SEO_ARTICLE_START -->
 <div class="sec-hover-card" style="border-color:#0284c7;background:linear-gradient(135deg,#ffffff 0%,#f0f9ff 100%);">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-    <span style="background:#003B5C;color:#22d3ee;font-size:0.72rem;font-weight:800;padding:4px 11px;border-radius:999px;text-transform:uppercase;">🤖 Everappliance Certified</span>
-    <span style="font-size:0.78rem;color:#64748b;font-weight:700;">Updated 2026-12-26 • Illinois 43.5°F (7-Day Low 30.5°F)</span>
-  </div>
-  <h3 style="font-size:1.22rem;color:#003B5C;margin-bottom:8px;">Winter-Ready Appliance Check for Naperville, Schaumburg &amp; Aurora</h3>
-  <p style="color:#475569;font-size:0.92rem;margin-bottom:10px;">With Illinois temperatures dropping to 30.5°F and a light drizzle, protect your refrigerator, freezer, washer, dryer, dishwasher, and oven in the 60540-60565, 60173-60195, and 60502-60506 areas. Call +1 (877) 915-0217 for service under our 90-Day Warranty.</p>
-  <ul style="list-style:none;padding:0;margin:0;font-size:0.88rem;color:#1e293b;font-weight:600;"><li style="margin-bottom:5px;">✓ Seal fridge and freezer doors to keep interior at 37.9°F despite outdoor lows.</li><li style="margin-bottom:5px;">✓ Use extra spin cycles on washer and dryer to remove moisture before freezing temperatures.</li><li style="margin-bottom:5px;">✓ Inspect oven and dishwasher vents for ice; schedule maintenance via +1 (877) 915-0217 under the 90-Day Warranty.</li></ul>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+<span style="background:#003B5C;color:#22d3ee;font-size:0.72rem;font-weight:800;padding:4px 11px;border-radius:999px;text-transform:uppercase;">🤖 Weekly Illinois Tri-City Weather Alert</span>
+<span style="font-size:0.78rem;color:#64748b;font-weight:700;">Updated 2026-12-24 • Naperville / Schaumburg / Aurora Winter Watch</span>
+</div>
+<h3 style="font-size:1.22rem;color:#003B5C;margin-bottom:8px;">Sub-Freezing Illinois Cold Snap: Protecting Garage Freezers, Dryer Dampers &amp; Inlet Valves</h3>
+<p style="color:#475569;font-size:0.92rem;margin-bottom:10px;">Sub-30°F cold fronts across DuPage, Cook, Will, and Kane Counties increase dryer heating-cycle duty loads and can chill uninsulated garage refrigerator thermostats and exterior-wall washer fill valves.</p>
+<ul style="list-style:none;padding:0;margin:0;font-size:0.88rem;color:#1e293b;font-weight:600;">
+<li style="margin-bottom:5px;">✓ Check exterior dryer hood flappers in Schaumburg &amp; Naperville so snow/ice never blocks exhaust airflow.</li>
+<li style="margin-bottom:5px;">✓ Keep utility-room ambient temperatures above 40°F around washing machine water inlet solenoids.</li>
+<li>✓ Vacuum built-in refrigerator condenser grilles ahead of holiday entertaining loads in Aurora &amp; Naperville.</li>
+</ul>
 </div>
 <!-- AUTO_SEO_ARTICLE_END -->
 </div>
@@ -733,5 +737,10 @@
 </footer>
 <div aria-live="polite" class="tw-toast" id="tw-toast" role="status"></div>
 <script defer="" src="assets/js/everappliance-ai.js"></script>
+<nav aria-label="Quick Floating Actions" class="ea-floating-dock">
+<a class="ea-dock-btn ea-dock-btn--ai" href="#ai-diagnoser"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path><path d="M5 19l1-2.5L8.5 15.5 6 14.5 5 12l-1 2.5-2.5 1 2.5 1L5 19z"></path></svg><span>AI Diagnoser</span></a>
+<a class="ea-dock-btn ea-dock-btn--eta" href="#live-eta"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg><span>Check Live ETA</span></a>
+<a class="ea-dock-btn ea-dock-btn--call" href="tel:+18779150217"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span>Call Now</span></a>
+</nav>
 </body>
 </html>
