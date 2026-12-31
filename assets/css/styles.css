@@ -1514,32 +1514,9 @@ a {
 }
 
 @keyframes eaSpectrum25LogoHue {
-  0% { filter: brightness(1.42) saturate(2.55) hue-rotate(0.0deg) drop-shadow(0 2px 5px #00f5d488); }
-  4% { filter: brightness(1.42) saturate(2.55) hue-rotate(14.4deg) drop-shadow(0 2px 5px #00e5ff88); }
-  8% { filter: brightness(1.42) saturate(2.55) hue-rotate(28.8deg) drop-shadow(0 2px 5px #00bbf988); }
-  12% { filter: brightness(1.42) saturate(2.55) hue-rotate(43.2deg) drop-shadow(0 2px 5px #0096ff88); }
-  16% { filter: brightness(1.42) saturate(2.55) hue-rotate(57.6deg) drop-shadow(0 2px 5px #2563eb88); }
-  20% { filter: brightness(1.42) saturate(2.55) hue-rotate(72.0deg) drop-shadow(0 2px 5px #4f46e588); }
-  24% { filter: brightness(1.42) saturate(2.55) hue-rotate(86.4deg) drop-shadow(0 2px 5px #6366f188); }
-  28% { filter: brightness(1.42) saturate(2.55) hue-rotate(100.8deg) drop-shadow(0 2px 5px #7c3aed88); }
-  32% { filter: brightness(1.42) saturate(2.55) hue-rotate(115.2deg) drop-shadow(0 2px 5px #9333ea88); }
-  36% { filter: brightness(1.42) saturate(2.55) hue-rotate(129.6deg) drop-shadow(0 2px 5px #a855f788); }
-  40% { filter: brightness(1.42) saturate(2.55) hue-rotate(144.0deg) drop-shadow(0 2px 5px #c026d388); }
-  44% { filter: brightness(1.42) saturate(2.55) hue-rotate(158.4deg) drop-shadow(0 2px 5px #d946ef88); }
-  48% { filter: brightness(1.42) saturate(2.55) hue-rotate(172.8deg) drop-shadow(0 2px 5px #ec489988); }
-  52% { filter: brightness(1.42) saturate(2.55) hue-rotate(187.2deg) drop-shadow(0 2px 5px #f43f5e88); }
-  56% { filter: brightness(1.42) saturate(2.55) hue-rotate(201.6deg) drop-shadow(0 2px 5px #ef444488); }
-  60% { filter: brightness(1.42) saturate(2.55) hue-rotate(216.0deg) drop-shadow(0 2px 5px #f9731688); }
-  64% { filter: brightness(1.42) saturate(2.55) hue-rotate(230.4deg) drop-shadow(0 2px 5px #fb923c88); }
-  68% { filter: brightness(1.42) saturate(2.55) hue-rotate(244.8deg) drop-shadow(0 2px 5px #f59e0b88); }
-  72% { filter: brightness(1.42) saturate(2.55) hue-rotate(259.2deg) drop-shadow(0 2px 5px #eab30888); }
-  76% { filter: brightness(1.42) saturate(2.55) hue-rotate(273.6deg) drop-shadow(0 2px 5px #84cc1688); }
-  80% { filter: brightness(1.42) saturate(2.55) hue-rotate(288.0deg) drop-shadow(0 2px 5px #22c55e88); }
-  84% { filter: brightness(1.42) saturate(2.55) hue-rotate(302.4deg) drop-shadow(0 2px 5px #10b98188); }
-  88% { filter: brightness(1.42) saturate(2.55) hue-rotate(316.8deg) drop-shadow(0 2px 5px #14b8a688); }
-  92% { filter: brightness(1.42) saturate(2.55) hue-rotate(331.2deg) drop-shadow(0 2px 5px #06b6d488); }
-  96% { filter: brightness(1.42) saturate(2.55) hue-rotate(345.6deg) drop-shadow(0 2px 5px #38bdf888); }
-  100% { filter: brightness(1.42) saturate(2.55) hue-rotate(360.0deg) drop-shadow(0 2px 5px #00f5d488); }
+  0%   { filter: brightness(1.18) saturate(1.8) hue-rotate(0deg); }
+  50%  { filter: brightness(1.18) saturate(1.8) hue-rotate(180deg); }
+  100% { filter: brightness(1.18) saturate(1.8) hue-rotate(360deg); }
 }
 
 @keyframes eaSpectrum25BadgeAura {
@@ -1610,7 +1587,7 @@ a {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: eaSpectrum25Flow 14s linear infinite, eaSpectrum25TextAura 14s linear infinite;
+  animation: eaSpectrum25Flow 14s linear infinite;
 }
 
 .ser-image-container.ea-logo-25-badge {
@@ -1625,7 +1602,8 @@ a {
   background-origin: border-box;
   background-clip: padding-box, border-box;
   background-size: 100% 100%, 600% 100%;
-  animation: eaSpectrum25BorderFlow 12s linear infinite, eaSpectrum25BadgeAura 14s linear infinite;
+  animation: eaSpectrum25BorderFlow 12s linear infinite;
+  box-shadow: 0 5px 15px -2px rgba(0, 187, 249, 0.38), inset 0 1px 2px rgba(255,255,255,0.9);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1896,21 +1874,24 @@ a.home-svc-card:hover h3 {
 /* 1. AI Diagnoser: 25-Color 3D Animated Spectrum */
 .ea-dock-btn--ai {
   background-image: linear-gradient(115deg, #00f5d4, #00e5ff, #00bbf9, #0096ff, #2563eb, #4f46e5, #6366f1, #7c3aed, #9333ea, #a855f7, #c026d3, #d946ef, #ec4899, #f43f5e, #ef4444, #f97316, #fb923c, #f59e0b, #eab308, #84cc16, #22c55e, #10b981, #14b8a6, #06b6d4, #38bdf8, #00f5d4);
-  animation: eaBtn25Flow 14s linear infinite, eaBtn25Glow 14s linear infinite;
+  animation: eaBtn25Flow 12s linear infinite;
+  box-shadow: 0 5px 0 rgba(2, 6, 23, 0.55), 0 10px 22px rgba(14, 165, 233, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
 }
 
 /* 2. Check Live ETA: 25-Color 3D Animated Spectrum (Phase-Shifted) */
 .ea-dock-btn--eta {
   background-image: linear-gradient(115deg, #9333ea, #a855f7, #c026d3, #d946ef, #ec4899, #f43f5e, #ef4444, #f97316, #fb923c, #f59e0b, #eab308, #84cc16, #22c55e, #10b981, #14b8a6, #06b6d4, #38bdf8, #00f5d4, #00e5ff, #00bbf9, #0096ff, #2563eb, #4f46e5, #6366f1, #7c3aed, #9333ea);
-  animation: eaBtn25Flow 14s linear infinite, eaBtn25Glow 14s linear infinite;
-  animation-delay: -4.6s, -4.6s;
+  animation: eaBtn25Flow 12s linear infinite;
+  animation-delay: -4s;
+  box-shadow: 0 5px 0 rgba(2, 6, 23, 0.55), 0 10px 22px rgba(16, 185, 129, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
 }
 
 /* 3. Call Now: 25-Color 3D Animated Spectrum (Phase-Shifted) */
 .ea-dock-btn--call {
   background-image: linear-gradient(115deg, #ef4444, #f97316, #fb923c, #f59e0b, #eab308, #84cc16, #22c55e, #10b981, #14b8a6, #06b6d4, #38bdf8, #00f5d4, #00e5ff, #00bbf9, #0096ff, #2563eb, #4f46e5, #6366f1, #7c3aed, #9333ea, #a855f7, #c026d3, #d946ef, #ec4899, #f43f5e, #ef4444);
-  animation: eaBtn25Flow 14s linear infinite, eaBtn25Glow 14s linear infinite;
-  animation-delay: -9.2s, -9.2s;
+  animation: eaBtn25Flow 12s linear infinite;
+  animation-delay: -8s;
+  box-shadow: 0 5px 0 rgba(2, 6, 23, 0.55), 0 10px 24px rgba(244, 63, 94, 0.48), inset 0 1.5px 1px rgba(255, 255, 255, 0.68);
   padding: 12px 22px;
 }
 
@@ -2054,4 +2035,14 @@ html, body {
   .fe-services-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Performance: Offscreen section rendering & GPU compositing */
+.tw-section:not(:first-of-type) {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 540px;
+}
+.ea-floating-dock {
+  transform: translateZ(0);
+  contain: layout style;
 }
