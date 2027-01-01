@@ -33,13 +33,11 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "ge
 OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 
 # Official OpenRouter free router first, followed by reliable free fallback models
+OPENROUTER_MODELS_ENDPOINT = "https://openrouter.ai/api/v1/models"
+
+# Official OpenRouter free router first; live active :free models are fetched dynamically at runtime
 DEFAULT_OPENROUTER_FREE_MODELS = [
     "openrouter/free",
-    "google/gemini-2.0-flash-exp:free",
-    "meta-llama/llama-3.3-70b-instruct:free",
-    "deepseek/deepseek-chat-v3-0324:free",
-    "qwen/qwen3-32b:free",
-    "mistralai/mistral-small-3.1-24b-instruct:free",
 ]
 
 START_MARKER = "<!-- AUTO_SEO_ARTICLE_START -->"
@@ -85,7 +83,35 @@ def detect_providers() -> List[Tuple[str, str]]:
     return providers
 
 
-def get_openrouter_models() -> List[str]:
+def fetch_live_openrouter_free_models(api_key: str, limit: int = 8) -> List[str]:
+    """Query OpenRouter live catalog for currently active :free text models so retired IDs never 404."""
+    try:
+        r = requests.get(
+            OPENROUTER_MODELS_ENDPOINT,
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=20,
+        )
+        r.raise_for_status()
+        items = r.json().get("data") or []
+        live_free: List[str] = []
+        for item in items:
+            mid = str(item.get("id") or "").strip()
+            if not mid.endswith(":free"):
+                continue
+            low = mid.lower()
+            if any(skip in low for skip in ("vision", "vl", "audio", "embed", "whisper", "flux", "image")):
+                continue
+            pricing = item.get("pricing") or {}
+            if str(pricing.get("prompt", "0")) in ("0", "0.0", "0.00"):
+                live_free.append(mid)
+            if len(live_free) >= limit:
+                break
+        return live_free
+    except Exception:
+        return []
+
+
+def get_openrouter_models(api_key: str = "") -> List[str]:
     custom = os.environ.get("OPENROUTER_MODEL", "").strip()
     models: List[str] = []
     if custom:
@@ -93,6 +119,10 @@ def get_openrouter_models() -> List[str]:
     for m in DEFAULT_OPENROUTER_FREE_MODELS:
         if m not in models:
             models.append(m)
+    if api_key:
+        for m in fetch_live_openrouter_free_models(api_key):
+            if m not in models:
+                models.append(m)
     return models
 
 
@@ -187,51 +217,63 @@ def generate_guide_via_openrouter(api_key: str, prompt: str) -> Dict[str, Any]:
         "HTTP-Referer": SITE_URL,
         "X-Title": "Everappliance Weekly SEO Agent",
     }
-    models = get_openrouter_models()
+    models = get_openrouter_models(api_key)
     errors: List[str] = []
 
     for model in models:
-        for use_json_mode in (True, False):
-            payload: Dict[str, Any] = {
-                "model": model,
-                "messages": [
-                    {
-                        "role": "system",
-                        "content": "You are a helpful SEO content writer that responds strictly in valid JSON.",
-                    },
-                    {"role": "user", "content": prompt},
-                ],
-                "temperature": 0.6,
-            }
-            if use_json_mode:
-                payload["response_format"] = {"type": "json_object"}
+        # Retry openrouter/free up to 3 times on HTTP 429 (common during Monday cron peaks)
+        max_rate_retries = 3 if model == "openrouter/free" else 1
+        for rate_attempt in range(1, max_rate_retries + 1):
+            rate_limited = False
+            for use_json_mode in (True, False):
+                payload: Dict[str, Any] = {
+                    "model": model,
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": "You are a helpful SEO content writer that responds strictly in valid JSON.",
+                        },
+                        {"role": "user", "content": prompt},
+                    ],
+                    "temperature": 0.6,
+                }
+                if use_json_mode:
+                    payload["response_format"] = {"type": "json_object"}
 
-            try:
-                res = requests.post(OPENROUTER_ENDPOINT, headers=headers, json=payload, timeout=50)
-                if res.status_code == 400 and use_json_mode:
-                    # Some free models do not support response_format=json_object; retry without it
-                    continue
-                if res.status_code in (404, 429, 502, 503, 504):
-                    errors.append(f"{model}: HTTP {res.status_code}")
-                    time.sleep(2)
-                    break
-                res.raise_for_status()
-                data = res.json()
-                if "error" in data:
-                    errors.append(f"{model}: {data['error']}")
-                    break
-                choices = data.get("choices") or []
-                if not choices:
-                    errors.append(f"{model}: empty choices")
-                    break
-                raw_text = choices[0].get("message", {}).get("content", "")
-                parsed = _parse_ai_json(raw_text)
-                print(f"[OpenRouter] Generated guide using model: {model}")
-                return parsed
-            except Exception as exc:
-                errors.append(f"{model}: {exc}")
-                if not use_json_mode:
-                    break
+                try:
+                    res = requests.post(OPENROUTER_ENDPOINT, headers=headers, json=payload, timeout=50)
+                    if res.status_code == 400 and use_json_mode:
+                        # Some free models do not support response_format=json_object; retry without it
+                        continue
+                    if res.status_code == 429 and rate_attempt < max_rate_retries:
+                        wait_s = 10 * rate_attempt
+                        print(f"[OpenRouter] {model} HTTP 429, retrying in {wait_s}s...")
+                        time.sleep(wait_s)
+                        rate_limited = True
+                        break
+                    if res.status_code in (404, 429, 502, 503, 504):
+                        errors.append(f"{model}: HTTP {res.status_code}")
+                        time.sleep(2)
+                        break
+                    res.raise_for_status()
+                    data = res.json()
+                    if "error" in data:
+                        errors.append(f"{model}: {data['error']}")
+                        break
+                    choices = data.get("choices") or []
+                    if not choices:
+                        errors.append(f"{model}: empty choices")
+                        break
+                    raw_text = choices[0].get("message", {}).get("content", "")
+                    parsed = _parse_ai_json(raw_text)
+                    print(f"[OpenRouter] Generated guide using model: {model}")
+                    return parsed
+                except Exception as exc:
+                    errors.append(f"{model}: {exc}")
+                    if not use_json_mode:
+                        break
+            if not rate_limited:
+                break
 
     raise RuntimeError("OpenRouter guide generation failed across all models: " + " | ".join(errors[:6]))
 
