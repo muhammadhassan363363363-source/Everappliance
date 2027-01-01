@@ -38,6 +38,24 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3"/>
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=3"/>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3"/>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M5062NQ9CF"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-M5062NQ9CF');
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+  var href=a.getAttribute('href')||'';
+  if(href.indexOf('tel:')===0){
+    var loc=a.closest('.ea-floating-dock')?'floating_dock':(a.closest('nav.ser-navbar')?'header':(a.closest('footer')?'footer':'page_cta'));
+    gtag('event','call_now_click',{event_category:'lead',event_label:loc,phone:href.replace('tel:','')});
+  }else if(a.classList.contains('ea-dock-btn--ai')){
+    gtag('event','ai_diagnoser_click',{event_category:'engagement',event_label:'floating_dock'});
+  }else if(a.classList.contains('ea-dock-btn--eta')){
+    gtag('event','live_eta_click',{event_category:'engagement',event_label:'floating_dock'});
+  }
+},{passive:true});
+</script>
 </head>
 <body data-page-slug="luxury-appliance-repair">
 <nav aria-label="Main Header Navigation" class="ser-navbar">
